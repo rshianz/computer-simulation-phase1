@@ -1,0 +1,59 @@
+{
+  "title": "CS phase 1 - supermarket model reproduction (Mitzenmacher 2001)",
+  "model": {
+    "servers": [
+      8,
+      100
+    ],
+    "lambda": [
+      0.5,
+      0.7,
+      0.9,
+      0.95
+    ],
+    "d": [
+      1,
+      2
+    ],
+    "service_rate": 1.0,
+    "queue": "infinite, FIFO",
+    "sampling": "without replacement (distinct servers)",
+    "tie_rule": "first sampled server",
+    "load": "queue length + jobs in service",
+    "warmup": 2000.0,
+    "n_measure_base": 300000,
+    "n_measure_rule": "base * max(1, (0.1/(1-lam))**2), capped at 2,000,000",
+    "replications": 5,
+    "replication_seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "snapshot_every": 500,
+    "arrival_seed_rule": "1_000_000 + 7*rep + 1 (same for d=1 and d=2)",
+    "service_seed_rule": "1_000_000 + 7*rep + 2 (same for d=1 and d=2)",
+    "choice_seed_rule": "1_000_000 + 7*rep + 10 + d (separate per policy)"
+  },
+  "environment": {
+    "python": "3.12.2",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "simpy": "4.1.2"
+  },
+  "runtime_seconds": {
+    "grid": 291.45264145790134,
+    "notebook_total": 559.6023087078938
+  },
+  "files": {
+    "raw_runs": "results/raw_runs.csv",
+    "summary": "results/summary.csv",
+    "tail_samples": "results/tail_samples.csv",
+    "with_replacement": "results/with_replacement.csv",
+    "mm1_runs": "results/mm1_runs.csv",
+    "warmup_grid": "results/warmup_grid.csv",
+    "runlength_grid": "results/runlength_grid.csv"
+  }
+}
